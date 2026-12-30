@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>My Studio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="home" class="screen">
+  <header class="bar">
+    <div class="brand"><span class="logo"></span>My Studio</div>
+    <div class="actions"><span class="pill">Works offline</span><button id="install" class="btn" hidden>Install app</button></div>
+  </header>
+  <main class="hero">
+    <h1>Create something beautiful.</h1>
+    <p>Edit photos and videos on your own device. Nothing is uploaded.</p>
+    <div class="cards">
+      <button class="card" data-go="photo"><span class="badge blue">Photo</span><strong>Edit photo</strong><span>Crop, adjust, filters, text, drawing and stickers</span></button>
+      <button class="card" data-go="video"><span class="badge gold">Video</span><strong>Edit video</strong><span>Trim, split, join, captions, music and export</span></button>
+    </div>
+  </main>
+</section>
+
+<section id="photo" class="screen" hidden>
+  <header class="bar">
+    <button class="btn ghost" data-go="home">← Home</button>
+    <div class="actions">
+      <button class="btn" id="pOpen">Open</button>
+      <button class="btn" id="pUndo" disabled>Undo</button>
+      <button class="btn" id="pRedo" disabled>Redo</button>
+      <select id="pFormat" aria-label="Save format"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+      <button class="btn primary" id="pSave" disabled>Save</button>
+    </div>
+  </header>
+  <div class="work">
+    <nav class="rail" id="pTools" aria-label="Photo tools">
+      <button data-tool="adjust" class="on">Adjust</button><button data-tool="filters">Filters</button><button data-tool="crop">Crop</button><button data-tool="rotate">Rotate</button><button data-tool="text">Text</button><button data-tool="draw">Draw</button><button data-tool="stickers">Stickers</button>
+    </nav>
+    <div class="stage" id="pStage">
+      <button class="drop" id="pDrop">Open a photo<small>or drag it here</small></button>
+      <div class="wrap" id="pWrap" hidden><canvas id="pCanvas"></canvas><div id="cropBox" hidden></div></div>
+    </div>
+    <aside class="panel">
+      <div data-panel="adjust">
+        <h2>Adjust</h2>
+        <label>Brightness<input type="range" data-adj="brightness" min="0" max="200" value="100"></label>
+        <label>Contrast<input type="range" data-adj="contrast" min="0" max="200" value="100"></label>
+        <label>Saturation<input type="range" data-adj="saturate" min="0" max="200" value="100"></label>
+        <label>Blur<input type="range" data-adj="blur" min="0" max="20" value="0"></label>
+        <button class="btn" id="pSharpen">Sharpen</button>
+        <button class="btn" id="pReset">Reset adjustments</button>
+      </div>
+      <div data-panel="filters" hidden><h2>Filters</h2><div class="chips" id="pFilters"></div></div>
+      <div data-panel="crop" hidden>
+        <h2>Crop</h2><p>Drag on the photo to select an area.</p>
+        <label>Shape<select id="cropRatio"><option value="0">Free</option><option value="1">1:1</option><option value="1.7778">16:9</option><option value="0.5625">9:16</option><option value="1.3333">4:3</option><option value="0.8">4:5</option></select></label>
+        <button class="btn primary" id="cropApply">Apply crop</button>
+      </div>
+      <div data-panel="rotate" hidden><h2>Rotate and flip</h2><div class="chips"><button class="btn" data-geo="left">Rotate left</button><button class="btn" data-geo="right">Rotate right</button><button class="btn" data-geo="fh">Flip horizontal</button><button class="btn" data-geo="fv">Flip vertical</button></div></div>
+      <div data-panel="text" hidden>
+        <h2>Text</h2>
+        <label>Words<input type="text" id="tText" value="Your text"></label>
+        <label>Color<input type="color" id="tColor" value="#ffffff"></label>
+        <label>Size<input type="range" id="tSize" min="2" max="25" value="8"></label>
+        <button class="btn primary" id="tAdd">Add text</button>
+        <p>Drag text on the photo to move it.</p>
+        <button class="btn" data-remove>Remove last item</button>
+      </div>
+      <div data-panel="draw" hidden>
+        <h2>Draw</h2>
+        <label>Color<input type="color" id="dColor" value="#ff4d6d"></label>
+        <label>Brush<input type="range" id="dSize" min="1" max="40" value="8"></label>
+        <button class="btn" data-remove>Remove last item</button>
+      </div>
+      <div data-panel="stickers" hidden><h2>Stickers</h2><div class="chips" id="pStickers"></div><p>Tap to add, then drag to move.</p><button class="btn" data-remove>Remove last item</button></div>
+    </aside>
+  </div>
+  <input type="file" id="pFile" accept="image/*" hidden>
+</section>
+
+<section id="video" class="screen" hidden>
+  <header class="bar">
+    <button class="btn ghost" data-go="home">← Home</button>
+    <div class="actions">
+      <select id="vRatio" aria-label="Frame size"><option value="1280x720">16:9</option><option value="720x1280">9:16</option><option value="1080x1080">1:1</option></select>
+      <button class="btn gold" id="vExport" disabled>Export</button>
+    </div>
+  </header>
+  <div class="work">
+    <aside class="panel left">
+      <h2>Media</h2>
+      <button class="btn dashed" id="vAdd">+ Add video or photo</button>
+      <button class="btn dashed" id="vMusicBtn">+ Add music</button>
+      <ol id="vList" class="list"></ol>
+      <div id="musicBox" hidden><p id="musicName"></p><label>Music volume<input type="range" id="musicVol" min="0" max="100" value="60"></label><button class="btn" id="musicDel">Remove music</button></div>
+    </aside>
+    <div class="stage column">
+      <canvas id="vCanvas" width="1280" height="720"></canvas>
+      <div class="transport"><button class="btn primary" id="vPlay" disabled>Play</button><input type="range" id="vSeek" min="0" max="1000" value="0" aria-label="Position"><span id="vTime">0:00 / 0:00</span></div>
+    </div>
+    <aside class="panel">
+      <h2>Clip settings</h2>
+      <p id="noClip">Add a clip to begin.</p>
+      <div id="clipBox" hidden>
+        <div id="trimBox"><label>Start (seconds)<input type="number" id="cIn" min="0" step="0.1"></label><label>End (seconds)<input type="number" id="cOut" min="0" step="0.1"></label></div>
+        <label id="durBox">Photo duration (seconds)<input type="number" id="cDur" min="0.5" max="60" step="0.5"></label>
+        <div id="avBox"><label>Speed<select id="cSpeed"><option value="0.5">0.5x</option><option value="1">1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></label><label>Volume<input type="range" id="cVol" min="0" max="100"></label></div>
+        <label>Filter<select id="cFilter"></select></label>
+        <label>Caption<input type="text" id="cCap" placeholder="Type a caption"></label>
+        <div class="chips"><button class="btn" id="cSplit">Split at playhead</button><button class="btn" id="cLeft">Move earlier</button><button class="btn" id="cRight">Move later</button><button class="btn danger" id="cDel">Delete</button></div>
+      </div>
+    </aside>
+  </div>
+  <div class="timeline" id="vTimeline" aria-label="Timeline"></div>
+  <input type="file" id="vFile" accept="video/*,image/*" multiple hidden>
+  <input type="file" id="mFile" accept="audio/*" hidden>
+  <dialog id="exportBox"><h2>Exporting video</h2><progress id="exportBar" max="1" value="0"></progress><p>Keep this tab open and visible until it finishes.</p><button class="btn" id="exportCancel">Cancel</button></dialog>
+</section>
+
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+<script src="photo.js"></script>
+<script src="video.js"></script>
+</body>
+</html>
